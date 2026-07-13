@@ -101,10 +101,6 @@ sed -i '/linux-cachyos/ ! s/pacman -Q linux/pacman -Q linux-cachyos/' bin/omarch
 # Remove pacman.sh from preflight/all.sh to prevent conflict with cachyos packages
 sed -i '/run_logged \$OMARCHY_INSTALL\/preflight\/pacman\.sh/d' install/preflight/all.sh
 
-# Replace nvidia.sh with custom CachyOS 580xx Driver Logic
-cp "$SCRIPT_DIR/nvidia.sh" install/config/hardware/nvidia.sh
-chmod +x install/config/hardware/nvidia.sh
-
 # Fix omarchy-ai-skill.sh symlink to be idempotent on re-runs
 sed -i 's/ln -s/ln -sf/' install/config/omarchy-ai-skill.sh
 
@@ -172,13 +168,12 @@ echo "The following adjustments have been completed."
 echo " 1. Added Omarchy repo to pacman.conf"
 echo " 2. Removed tldr from packages.sh to avoid conflict with tealdeer on CachyOS."
 echo " 3. Disabled further Omarchy changes to pacman.conf, preserving CachyOS settings."
-echo " 4. Replaced nvidia.sh to respect existing CachyOS NVIDIA drivers (only installs if none present)."
-echo " 5. Removed plymouth.sh from install.sh to avoid conflict with CachyOS login display manager installation."
-echo " 6. Removed limine-snapper.sh from install.sh to avoid conflict with CachyOS boot loader installation."
-echo " 7. Removed alt-bootloaders.sh from install.sh to avoid conflict with CachyOS boot loader installation."
-echo " 8. Removed /etc/sddm.conf to avoid conflict with Omarchy UWSM session autologin."
-echo " 9. Disabled wpa_supplicant and configured NetworkManager to use iwd backend."
-echo "10. Pinned walker to omarchy repo to prevent CachyOS version conflict."
+echo " 4. Removed plymouth.sh from install.sh to avoid conflict with CachyOS login display manager installation."
+echo " 5. Removed limine-snapper.sh from install.sh to avoid conflict with CachyOS boot loader installation."
+echo " 6. Removed alt-bootloaders.sh from install.sh to avoid conflict with CachyOS boot loader installation."
+echo " 7. Removed /etc/sddm.conf to avoid conflict with Omarchy UWSM session autologin."
+echo " 8. Disabled wpa_supplicant and configured NetworkManager to use iwd backend."
+echo " 9. Pinned walker to omarchy repo to prevent CachyOS version conflict."
 echo ""
 echo "IMPORTANT: If you installed CachyOS without a deskop environment, you will not have a display manager installed." 
 echo "If this is the case, you will need to run the following command after this installation script is complete:"
