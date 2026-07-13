@@ -71,15 +71,15 @@ if [ -f /etc/sddm.conf ]; then
     sudo rm /etc/sddm.conf
 fi
 
-# Prompt user for username
+# Prompt user for GitHub username (used for git config during Omarchy install)
 echo ""
-echo "Please enter your username:"
+echo "Enter your GitHub username (used to configure git):"
 read -r OMARCHY_USER_NAME
 export OMARCHY_USER_NAME
 
-# Prompt user for email address
+# Prompt user for GitHub email address (used for git config during Omarchy install)
 echo ""
-echo "Please enter your email address:"
+echo "Enter your GitHub email address (used to configure git):"
 read -r OMARCHY_USER_EMAIL
 export OMARCHY_USER_EMAIL
 
